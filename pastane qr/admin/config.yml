@@ -1,0 +1,18 @@
+backend:
+  name: git-gateway
+  branch: main # GitHub'daki ana dalınızın adı 'master' ise burayı 'master' yapın
+
+media_folder: "images/uploads" # Yüklediğiniz resimlerin kaydedileceği klasör
+public_folder: "/images/uploads" # Resimlerin sitede görüneceği adres
+
+collections:
+  - name: "yazilar"
+    label: "Yazılarım"
+    folder: "yazilar" # Eklediğiniz yazıların kaydedileceği klasör
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Başlık", name: "title", widget: "string" }
+      - { label: "Tarih", name: "date", widget: "datetime" }
+      - { label: "Resim", name: "image", widget: "image", required: false }
+      - { label: "İçerik", name: "body", widget: "markdown" }
