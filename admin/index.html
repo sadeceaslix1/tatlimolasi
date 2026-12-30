@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TATLI MOLASI — Yönetim Paneli</title>
+    <link href="config.yml" type="text/yaml" rel="cms-config-url" />
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
+  <body style="margin:0;background:#FFF8F0;color:#4A332C;font-family:system-ui,-apple-system,sans-serif;">
+    <div id="file-protocol-warning" style="display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;">
+      <div style="max-width:520px;width:100%;background:#FFFFFF;border-radius:28px;padding:32px;box-shadow:0 18px 42px -18px rgba(139,101,89,0.32);border:1px solid rgba(244,182,204,0.6);line-height:1.6;">
+        <h1 style="margin:0 0 12px;font-size:22px;color:#C85E84;">Yönetim Paneli Yerel Dosyadan Açılamaz</h1>
+        <p style="margin:0 0 12px;font-size:15px;color:#4A332C;">
+          Tarayıcılar güvenlik nedeniyle <code>file://</code> adreslerinde <code>config.yml</code> dosyasının okunmasına (<code>fetch</code>) izin vermez. Bu yüzden <strong>Decap CMS</strong> yalnızca <code>http://</code> veya <code>https://</code> üzerinden çalışır.
+        </p>
+        <ul style="margin:0 0 20px;padding-left:20px;font-size:14px;color:#8B6559;">
+          <li><strong>Canlı kullanım için:</strong> Değişiklikleri GitHub/Netlify’a gönderip <code>https://siteniz/admin/</code> adresinden açın.</li>
+          <li><strong>Hemen yerelde düzenlemek için:</strong> Ana sayfadaki <strong>Menü &amp; Bilgi Düzenle</strong> panelini kullanıp <code>menu.json</code>, <code>categories.json</code> ve <code>business.json</code> dosyalarını indirebilirsiniz.</li>
+        </ul>
+        <a href="../index.html" style="display:inline-block;padding:12px 22px;border-radius:9999px;background:#C85E84;color:#FFFFFF;text-decoration:none;font-size:14px;font-weight:600;">Ana Menüye Dön</a>
+      </div>
+    </div>
+
+    <script>
+      if (window.location.protocol === 'file:') {
+        var box = document.getElementById('file-protocol-warning');
+        if (box) box.style.display = 'flex';
+      } else {
+        // /admin (sonda / olmadan) açıldığında config.yml yolunu doğru çöz
+        if (/\/admin$/i.test(window.location.pathname)) {
+          window.location.replace(window.location.pathname + '/' + window.location.search + window.location.hash);
+        } else {
+          var cmsScript = document.createElement('script');
+          cmsScript.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
+          document.body.appendChild(cmsScript);
+
+          if (window.netlifyIdentity) {
+            window.netlifyIdentity.on('init', function (user) {
+              if (!user) {
+                window.netlifyIdentity.on('login', function () {
+                  document.location.href = '/admin/';
+                });
+              }
+            });
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

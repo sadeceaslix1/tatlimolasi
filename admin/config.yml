@@ -1,0 +1,105 @@
+backend:
+  name: git-gateway
+  branch: main # GitHub ana dalınızın adı 'master' ise burayı 'master' yapın
+
+locale: "tr"
+media_folder: "assets/images/uploads"
+public_folder: "assets/images/uploads"
+
+collections:
+  - name: "icerik"
+    label: "Menü ve İşletme Yönetimi"
+    files:
+      - name: "isletme"
+        label: "İşletme Bilgileri"
+        file: "data/business.json"
+        fields:
+          - { label: "İşletme Adı", name: "name", widget: "string" }
+          - { label: "Slogan", name: "slogan", widget: "string" }
+          - { label: "Adres", name: "address", widget: "text" }
+          - { label: "Telefon", name: "phone", widget: "string" }
+          - { label: "Instagram Hesabı", name: "instagram", widget: "string", hint: "@tatlimolasi.butik veya tam profil bağlantısı" }
+          - { label: "Çalışma Saatleri", name: "workingHours", widget: "string" }
+          - { label: "Harita Bağlantısı", name: "mapUrl", widget: "string", required: false }
+          - { label: "Hikâye Başlığı", name: "storyTitle", widget: "string" }
+          - { label: "Marka Hikâyesi", name: "storyText", widget: "text" }
+
+      - name: "kategoriler"
+        label: "Kategoriler (Lezzet Baloncukları)"
+        file: "data/categories.json"
+        fields:
+          - label: "Kategoriler"
+            name: "categories"
+            widget: "list"
+            summary: "{{fields.name}} ({{fields.id}})"
+            fields:
+              - { label: "Kategori Kodu (id)", name: "id", widget: "string", hint: "Boşluksuz ve küçük harf (örn. pastalar)" }
+              - { label: "Kategori Adı", name: "name", widget: "string" }
+              - { label: "Kısa Not", name: "shortNote", widget: "string" }
+              - label: "Renk Tonu"
+                name: "tone"
+                widget: "select"
+                default: "pastel-pink"
+                options:
+                  - { label: "Pastel Pembe", value: "pastel-pink" }
+                  - { label: "Şeker Pembe", value: "candy-pink" }
+                  - { label: "Krem", value: "cream" }
+                  - { label: "Vanilya", value: "vanilla" }
+                  - { label: "Canlı Allık", value: "vivid-blush" }
+              - label: "Baloncuk Şekli"
+                name: "shape"
+                widget: "select"
+                default: "round"
+                options:
+                  - { label: "Oval", value: "oval" }
+                  - { label: "Yuvarlak", value: "round" }
+                  - { label: "Çakıl", value: "pebble" }
+                  - { label: "Bulut", value: "cloud" }
+              - { label: "Görsel", name: "imageUrl", widget: "image" }
+              - { label: "Görsel Odak Noktası", name: "imagePosition", widget: "string", default: "center center", required: false }
+
+      - name: "menu"
+        label: "Ürünler ve Fiyatlar"
+        file: "data/menu.json"
+        fields:
+          - label: "Ürünler"
+            name: "products"
+            widget: "list"
+            summary: "{{fields.name}} — {{fields.price}} TL"
+            fields:
+              - { label: "Ürün Kodu (id)", name: "id", widget: "string", hint: "Benzersiz ve küçük harf (örn. cilek-ruyasi)" }
+              - label: "Kategori"
+                name: "categoryId"
+                widget: "select"
+                options:
+                  - { label: "Pastalar ve Tatlılar", value: "pastalar" }
+                  - { label: "Fırından Lezzetler", value: "firin" }
+                  - { label: "Sıcak Kahveler", value: "sicak-kahveler" }
+                  - { label: "Soğuk İçecekler", value: "soguk-icecekler" }
+                  - { label: "Özel İçecekler", value: "ozel-icecekler" }
+                  - { label: "Kurabiyeler", value: "kurabiyeler" }
+                  - { label: "Kahvaltılıklar", value: "kahvaltiliklar" }
+                  - { label: "Çikolatalı Lezzetler", value: "cikolatali" }
+                  - { label: "Cheesecake Çeşitleri", value: "cheesecake" }
+                  - { label: "Milkshake Çeşitleri", value: "milkshake" }
+              - { label: "Ürün Adı", name: "name", widget: "string" }
+              - { label: "Fiyat (TL)", name: "price", widget: "number", value_type: "float", min: 1 }
+              - { label: "Kısa Açıklama", name: "shortDescription", widget: "string" }
+              - { label: "Detaylı Açıklama", name: "description", widget: "text" }
+              - { label: "Görsel", name: "imageUrl", widget: "image" }
+              - { label: "Görsel Odak Noktası", name: "imagePosition", widget: "string", default: "center center", required: false }
+              - { label: "Görsel Ölçeği", name: "imageScale", widget: "number", value_type: "float", default: 1, min: 0.5, max: 3, required: false }
+              - label: "İçindekiler"
+                name: "ingredients"
+                widget: "list"
+                field: { label: "Malzeme", name: "item", widget: "string" }
+                required: false
+              - label: "Alerjenler"
+                name: "allergens"
+                widget: "list"
+                field: { label: "Alerjen", name: "item", widget: "string" }
+                required: false
+              - { label: "Porsiyon Notu", name: "portionNote", widget: "string", required: false }
+              - { label: "Hazırlanış Notu", name: "prepNote", widget: "string", required: false }
+              - { label: "Ana Sayfada Öne Çıkar", name: "featured", widget: "boolean", default: false, required: false }
+              - { label: "Servis / Eşleşme Önerisi", name: "pairingSuggestion", widget: "string", required: false }

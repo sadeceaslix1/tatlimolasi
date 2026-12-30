@@ -19,12 +19,66 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'blush-light': '#F9D6E2',
+              'candy-pink': '#F4B6CC',
+              'vivid-pink': '#E98EAF',
+              'deep-rose': '#C85E84',
+              cream: '#FFF8F0',
+              vanilla: '#F6EBDD',
+              'milk-coffee': '#8B6559',
+              'cocoa-ink': '#4A332C',
+            },
+            fontFamily: {
+              display: ['"Nunito"', 'ui-rounded', 'system-ui', 'sans-serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              script: ['"Caveat"', 'cursive'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="assets/css/styles.css" />
   </head>
   <body class="bg-[#FFF8F0] text-[#4A332C] antialiased selection:bg-[#F9D6E2] selection:text-[#4A332C]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div id="app" class="min-h-dvh flex flex-col text-[#4A332C]">
+      <div class="flex-1 flex items-center justify-center p-8 text-sm text-[#8B6559]">
+        Menü yükleniyor…
+      </div>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="editor-root"></div>
+    <div
+      id="toast-root"
+      role="status"
+      aria-live="polite"
+      class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#4A332C] text-[#FFF8F0] text-sm font-medium shadow-[0_12px_28px_-10px_rgba(74,51,44,0.55)] whitespace-nowrap max-w-[90vw] truncate"
+    ></div>
+
+    <script src="data/fallback-data.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+      window.addEventListener('load', function () {
+        if (window.netlifyIdentity) {
+          window.netlifyIdentity.on('init', function (user) {
+            if (!user) {
+              window.netlifyIdentity.on('login', function () {
+                document.location.href = 'admin/';
+              });
+            }
+          });
+        }
+      });
+    </script>
   </body>
 </html>

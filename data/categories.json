@@ -1,0 +1,94 @@
+{
+  "categories": [
+    {
+      "id": "pastalar",
+      "name": "Pastalar ve Tatlılar",
+      "shortNote": "Kat kat krema",
+      "tone": "candy-pink",
+      "shape": "oval",
+      "imageUrl": "assets/images/strawberry-cake.jpg",
+      "imagePosition": "center center"
+    },
+    {
+      "id": "firin",
+      "name": "Fırından Lezzetler",
+      "shortNote": "Sıcak & çıtır",
+      "tone": "cream",
+      "shape": "pebble",
+      "imageUrl": "assets/images/croissant-spread.jpg",
+      "imagePosition": "left center"
+    },
+    {
+      "id": "sicak-kahveler",
+      "name": "Sıcak Kahveler",
+      "shortNote": "Taze kavrulmuş",
+      "tone": "pastel-pink",
+      "shape": "round",
+      "imageUrl": "assets/images/coffee-pair.jpg",
+      "imagePosition": "left center"
+    },
+    {
+      "id": "soguk-icecekler",
+      "name": "Soğuk İçecekler",
+      "shortNote": "Buz gibi ferah",
+      "tone": "vanilla",
+      "shape": "cloud",
+      "imageUrl": "assets/images/cold-drink-pair.jpg",
+      "imagePosition": "left center"
+    },
+    {
+      "id": "ozel-icecekler",
+      "name": "Özel İçecekler",
+      "shortNote": "Şefin reçetesi",
+      "tone": "vivid-blush",
+      "shape": "oval",
+      "imageUrl": "assets/images/hero.jpg",
+      "imagePosition": "22% 55%"
+    },
+    {
+      "id": "kurabiyeler",
+      "name": "Kurabiyeler",
+      "shortNote": "Ağızda dağılan",
+      "tone": "cream",
+      "shape": "round",
+      "imageUrl": "assets/images/hero.jpg",
+      "imagePosition": "72% 85%"
+    },
+    {
+      "id": "kahvaltiliklar",
+      "name": "Kahvaltılıklar",
+      "shortNote": "Güne tatlı başla",
+      "tone": "pastel-pink",
+      "shape": "pebble",
+      "imageUrl": "assets/images/croissant-spread.jpg",
+      "imagePosition": "right center"
+    },
+    {
+      "id": "cikolatali",
+      "name": "Çikolatalı Lezzetler",
+      "shortNote": "Yoğun kakao",
+      "tone": "candy-pink",
+      "shape": "oval",
+      "imageUrl": "assets/images/cheesecake-pair.jpg",
+      "imagePosition": "18% 82%"
+    },
+    {
+      "id": "cheesecake",
+      "name": "Cheesecake Çeşitleri",
+      "shortNote": "İpeksi doku",
+      "tone": "vanilla",
+      "shape": "cloud",
+      "imageUrl": "assets/images/cheesecake-pair.jpg",
+      "imagePosition": "right center"
+    },
+    {
+      "id": "milkshake",
+      "name": "Milkshake Çeşitleri",
+      "shortNote": "Kremalı serinlik",
+      "tone": "vivid-blush",
+      "shape": "round",
+      "imageUrl": "assets/images/cold-drink-pair.jpg",
+      "imagePosition": "right center"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/pastane%20qr"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pastane%20qr/"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/pastane%20qr/admin"
+  to = "/admin/"
+  status = 301
+
+[[redirects]]
+  from = "/pastane%20qr/admin/*"
+  to = "/admin/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 301
+
+[[headers]]
+  for = "/admin/config.yml"
+  [headers.values]
+    Content-Type = "text/yaml; charset=utf-8"
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/data/*.json"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/assets/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
